@@ -1,0 +1,47 @@
+
+{{ form_start(form) }}
+
+    <div class="row g-3">
+
+        <div class="col-md-12">
+            {{ form_row(form.nom) }}
+        </div>
+
+        <div class="col-md-12">
+            {{ form_row(form.description) }}
+        </div>
+
+        <div class="col-md-6">
+            {{ form_row(form.montantMensuel) }}
+        </div>
+
+        <div class="col-md-6">
+            {{ form_row(form.tauxRemboursement) }}
+        </div>
+
+        <div class="col-12">
+            <div class="form-check">
+                {{ form_widget(form.actif) }}
+                {{ form_label(form.actif) }}
+                {{ form_errors(form.actif) }}
+            </div>
+        </div>
+
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mt-4">
+
+        <a href="{{ path('app_formule_index') }}"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-x-circle me-2"></i>
+            Annuler
+        </a>
+
+        <button class="btn btn-primary">
+            <i class="bi bi-check-circle me-2"></i>
+            {{ button_label|default('Enregistrer la formule') }}
+        </button>
+
+    </div>
+
+{{ form_end(form) }}

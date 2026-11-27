@@ -1,0 +1,92 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier un bénéficiaire{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+
+    <div class="mb-4">
+        <a href="{{ path('app_beneficiaire') }}"
+           class="btn btn-outline-secondary btn-sm mb-3">
+            <i class="bi bi-arrow-left me-2"></i>
+            Retour à la liste
+        </a>
+
+        <h1 class="h3 fw-bold">Modifier un bénéficiaire</h1>
+        <p class="text-muted">
+            Modifiez les informations de {{ beneficiaire.prenom }}
+            {{ beneficiaire.nom }}.
+        </p>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white py-3">
+            <h2 class="h5 mb-0">Informations du bénéficiaire</h2>
+        </div>
+
+        <div class="card-body p-4">
+            {{ form_start(form) }}
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    {{ form_row(form.nom, {
+                        attr: {class: 'form-control'}
+                    }) }}
+                </div>
+
+                <div class="col-md-6">
+                    {{ form_row(form.prenom, {
+                        attr: {class: 'form-control'}
+                    }) }}
+                </div>
+
+                <div class="col-md-6">
+                    {{ form_row(form.dateNaissance, {
+                        attr: {class: 'form-control'}
+                    }) }}
+                </div>
+
+                <div class="col-md-6">
+                    {{ form_row(form.lienParente, {
+                        attr: {class: 'form-control'}
+                    }) }}
+                </div>
+
+                <div class="col-md-6">
+                    {{ form_row(form.numeroSecuriteSocial, {
+                        attr: {class: 'form-control'}
+                    }) }}
+                </div>
+
+                <div class="col-md-6">
+                    {{ form_row(form.adherent, {
+                        attr: {class: 'form-select'}
+                    }) }}
+                </div>
+
+                <div class="col-12">
+                    {{ form_row(form.actif) }}
+                </div>
+            </div>
+
+            <hr class="my-4">
+
+            <div class="d-flex justify-content-end gap-2">
+                <a href="{{ path('app_beneficiaire') }}"
+                   class="btn btn-outline-secondary">
+                    Annuler
+                </a>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-circle me-2"></i>
+                    Enregistrer les modifications
+                </button>
+            </div>
+
+            {{ form_end(form) }}
+        </div>
+    </div>
+
+</div>
+{% endblock %}

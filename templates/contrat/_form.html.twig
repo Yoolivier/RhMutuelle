@@ -1,0 +1,44 @@
+{{ form_start(form) }}
+
+<div class="row g-4">
+
+    <div class="col-md-6">
+        {{ form_row(form.adherent) }}
+    </div>
+
+    <div class="col-md-6">
+        {{ form_row(form.formule) }}
+    </div>
+
+    <div class="col-md-6">
+        {{ form_row(form.dateDebut) }}
+    </div>
+
+    <div class="col-md-6">
+        {{ form_row(form.dateFin) }}
+    </div>
+
+    
+
+    <div class="col-md-6">
+        {{ form_row(form.statut) }}
+    </div>
+
+</div>
+
+<div class="d-flex justify-content-between align-items-center mt-4">
+
+    <a href="{{ path('app_contrat_index') }}"
+       class="btn btn-outline-secondary">
+        <i class="bi bi-x-circle me-2"></i>
+        Annuler
+    </a>
+
+    <button class="btn btn-primary">
+        <i class="bi bi-check-circle me-2"></i>
+        {{ button_label|default('Enregistrer le contrat') }}
+    </button>
+
+</div>
+
+{{ form_end(form) }}

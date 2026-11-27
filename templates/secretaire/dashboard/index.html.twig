@@ -1,0 +1,52 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Espace secrétaire - RhMutuelle{% endblock %}
+
+{% block body %}
+<div class="container-fluid py-4">
+
+    <div class="mb-4">
+        <h1 class="fw-bold">Espace secrétaire</h1>
+        <p class="text-muted">
+            Bienvenue dans votre espace de travail RhMutuelle.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6 col-xl-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <i class="bi bi-people-fill fs-2 text-primary"></i>
+                    <h5 class="fw-bold mt-3">Adhérents</h5>
+                    <p class="text-muted">
+                        Consulter et gérer les dossiers des adhérents.
+                    </p>
+                    <a href="{{ path('app_adherent_index') }}"
+                       class="btn btn-outline-primary btn-sm">
+                        Accéder
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <i class="bi bi-person-hearts fs-2 text-primary"></i>
+                    <h5 class="fw-bold mt-3">Bénéficiaires</h5>
+                    <p class="text-muted">
+                        Consulter et gérer les bénéficiaires.
+                    </p>
+                    <a href="{{ path('app_beneficiaire') }}"
+                       class="btn btn-outline-primary btn-sm">
+                        Accéder
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

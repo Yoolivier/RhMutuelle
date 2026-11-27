@@ -1,0 +1,136 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des bénéficiaires{% endblock %}
+
+{% block body %}
+<div class="container-fluid py-4">
+
+    {# En-tête de la page #}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 fw-bold mb-1">Gestion des bénéficiaires</h1>
+            <p class="text-muted mb-0">
+                Gérez les bénéficiaires rattachés aux adhérents.
+            </p>
+        </div>
+
+        <a href="{{ path('app_beneficiaire_new') }}"
+           class="btn btn-primary">
+            <i class="bi bi-plus-circle me-2"></i>
+            Ajouter un bénéficiaire
+        </a>
+    </div>
+
+    {# Messages flash #}
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"
+                    aria-label="Fermer"></button>
+        </div>
+    {% endfor %}
+
+    {# Tableau des bénéficiaires #}
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white py-3">
+            <h2 class="h5 mb-0">Liste des bénéficiaires</h2>
+        </div>
+
+        <div class="card-body">
+            {% if beneficiaires is not empty %}
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Nom et prénom</th>
+                                <th>Date de naissance</th>
+                                <th>Lien de parenté</th>
+                                <th>Adhérent</th>
+                                <th>Statut</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for beneficiaire in beneficiaires %}
+                                <tr>
+                                    <td class="fw-semibold">
+                                        {{ beneficiaire.nom }}
+                                        {{ beneficiaire.prenom }}
+                                    </td>
+
+                                    <td>
+                                        {{ beneficiaire.dateNaissance
+                                            ? beneficiaire.dateNaissance|date('d/m/Y')
+                                            : '-' }}
+                                    </td>
+
+                                    <td>{{ beneficiaire.lienParente }}</td>
+
+                                    <td>
+                                        {% if beneficiaire.adherent %}
+                                            {{ beneficiaire.adherent.numeroAdherent }}
+                                            - {{ beneficiaire.adherent.nom }}
+                                            {{ beneficiaire.adherent.prenom }}
+                                        {% else %}
+                                            -
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        {% if beneficiaire.actif %}
+                                            <span class="badge bg-success">Actif</span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">Inactif</span>
+                                        {% endif %}
+                                    </td>
+
+                                    <td class="text-end">
+                                        <a href="{{ path('app_beneficiaire_edit', {
+                                            id: beneficiaire.id
+                                        }) }}"
+                                           class="btn btn-sm btn-outline-primary"
+                                           title="Modifier">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+
+                                        <form method="post"
+                                              action="{{ path('app_beneficiaire_delete', {
+                                                  id: beneficiaire.id
+                                              }) }}"
+                                              class="d-inline"
+                                              onsubmit="return confirm('Voulez-vous vraiment supprimer ce bénéficiaire ?');">
+
+                                            <input type="hidden" name="_token"
+                                                   value="{{ csrf_token('supprimer_beneficiaire_' ~ beneficiaire.id) }}">
+
+                                            <button class="btn btn-sm btn-outline-danger"
+                                                    title="Supprimer">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <i class="bi bi-people display-4 text-muted"></i>
+                    <h3 class="h5 mt-3">Aucun bénéficiaire enregistré</h3>
+                    <p class="text-muted">
+                        Commencez par ajouter un bénéficiaire.
+                    </p>
+                    <a href="{{ path('app_beneficiaire_new') }}"
+                       class="btn btn-primary">
+                        Ajouter un bénéficiaire
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}

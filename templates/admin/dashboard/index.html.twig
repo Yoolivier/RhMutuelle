@@ -1,0 +1,190 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau de bord - RhMutuelle{% endblock %}
+
+{% block body %}
+<div class="container-fluid py-4">
+
+
+{# EN-TÊTE DU DASHBOARD #}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+    <div>
+        <h1 class="fw-bold">Tableau de bord</h1>
+        <p class="text-muted mb-0">
+            Bienvenue dans l'espace d'administration de RhMutuelle.
+        </p>
+    </div>
+
+    {# UTILISATEUR CONNECTÉ #}
+    <div class="rm-user-connected">
+        <div class="rm-user-avatar">
+            <i class="bi bi-person-fill"></i>
+        </div>
+
+        <div class="rm-user-info">
+            <span class="rm-user-welcome">Connecté en tant que</span>
+
+            <strong>
+                {{ utilisateurConnecte.prenom }} {{ utilisateurConnecte.nom }}
+            </strong>
+
+            <small>
+                {% if is_granted('ROLE_ADMIN') %}
+                    Administrateur
+                {% elseif is_granted('ROLE_GESTIONNAIRE') %}
+                    Gestionnaire
+                {% elseif is_granted('ROLE_SECRETAIRE') %}
+                    Secrétaire
+                {% else %}
+                    Utilisateur
+                {% endif %}
+            </small>
+        </div>
+
+        <span class="rm-user-status">
+            <span class="rm-status-dot"></span>
+            En ligne
+        </span>
+    </div>
+
+</div>
+
+
+    {# CARTES DE GESTION #}
+    <div class="row g-4">
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted mb-2">Adhérents</div>
+                    <h2 class="fw-bold">{{ nombreAdherents }}</h2>
+                    <a href="{{ path('app_adherent_index') }}"
+                       class="btn btn-outline-primary btn-sm mt-2">
+                        Voir les adhérents
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted mb-2">Bénéficiaires actifs</div>
+                    <h2 class="fw-bold">{{ nombreBeneficiaires }}</h2>
+                    <a href="{{ path('app_beneficiaire') }}"
+                       class="btn btn-outline-primary btn-sm mt-2">
+                        Voir les bénéficiaires
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted mb-2">Contrats actifs</div>
+                    <h2 class="fw-bold">{{ nombreContratsActifs }}</h2>
+                    <a href="{{ path('app_contrat_index') }}"
+                       class="btn btn-outline-primary btn-sm mt-2">
+                        Voir les contrats
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted mb-2">
+                        <i class="bi bi-person-check-fill text-success me-1"></i>
+                        Utilisateurs actifs (5 min)
+                    </div>
+
+                    <h2 class="fw-bold text-success" id="nombreUtilisateursEnLigne">
+                        {{ nombreUtilisateursEnLigne }}
+                    </h2>
+
+                    <small class="text-muted">
+                        Activité récente
+                    </small>
+                </div>
+            </div>
+         </div>
+
+
+
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted mb-2">Formules actives</div>
+                    <h2 class="fw-bold">{{ nombreFormulesActives }}</h2>
+                    <a href="{{ path('app_formule_index') }}"
+                       class="btn btn-outline-primary btn-sm mt-2">
+                        Voir les formules
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    {# GRAPHIQUES STATISTIQUES #}
+<div class="row g-4 mt-2">
+
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3">
+                    Répartition des contrats
+                </h5>
+
+                <div style="position: relative; height: 300px;">
+                    <canvas id="graphiqueContrats"></canvas>
+                    <div id="messageContrats"
+                         class="text-muted text-center d-none"
+                         style="padding-top: 120px;">
+                        Aucun contrat enregistré.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3">
+                    Répartition des bénéficiaires
+                </h5>
+
+                <div style="position: relative; height: 300px;">
+                    <canvas id="graphiqueBeneficiaires"></canvas>
+                    <div id="messageBeneficiaires"
+                         class="text-muted text-center d-none"
+                         style="padding-top: 120px;">
+                        Aucun bénéficiaire enregistré.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+    {# INFORMATIONS ADMINISTRATION #}
+    <div class="card border-0 shadow-sm mt-4">
+        <div class="card-body">
+            <h5 class="fw-bold">Administration</h5>
+            <p class="text-muted mb-0">
+                Depuis cet espace, vous pouvez gérer les adhérents,
+                leurs bénéficiaires, les contrats et les formules
+                proposées par RhMutuelle.
+            </p>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

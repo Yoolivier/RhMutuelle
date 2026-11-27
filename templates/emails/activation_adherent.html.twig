@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Activation de votre compte RhMutuelle{% endblock %}
+
+{% block body %}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+
+                    <h2 class="text-success mb-4">
+                        Bienvenue chez RhMutuelle, {{ utilisateur.prenom }} !
+                    </h2>
+
+                    <p>
+                        Votre compte adhérent vient d'être créé par notre administration.
+                    </p>
+
+                    <p>
+                        Pour finaliser votre inscription et choisir votre mot de passe,
+                        veuillez cliquer sur le bouton ci-dessous :
+                    </p>
+
+                    <div class="text-center my-4">
+                        <a href="{{ url_activation }}"
+                           class="btn btn-success btn-lg">
+                            Activer mon compte
+                        </a>
+                    </div>
+
+                    <p>
+                        Ce lien est valable pendant <strong>24 heures</strong>.
+                    </p>
+
+                    <p>
+                        Si vous n'êtes pas à l'origine de cette demande,
+                        vous pouvez ignorer ce message.
+                    </p>
+
+                    <p class="mt-4">
+                        Cordialement,<br>
+                        <strong>L'équipe RhMutuelle</strong>
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

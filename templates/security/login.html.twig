@@ -1,0 +1,88 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion | RhMutuelle{% endblock %}
+
+{% block body %}
+<div class="login-wrapper">
+    <div class="login-card">
+
+        <div class="login-logo">
+            <i class="bi bi-heart-pulse"></i>
+        </div>
+
+        <h1 class="login-title">Bienvenue sur RhMutuelle</h1>
+
+        <p class="login-subtitle">
+            Connectez-vous à votre espace de gestion.
+        </p>
+
+        {% if error %}
+            <div class="alert alert-danger" role="alert">
+                <i class="bi bi-exclamation-circle me-2"></i>
+                {{ error.messageKey|trans(error.messageData, 'security') }}
+            </div>
+        {% endif %}
+
+        {% if app.user %}
+            <div class="alert alert-info">
+                Vous êtes connecté en tant que
+                <strong>{{ app.user.userIdentifier }}</strong>.
+                <a href="{{ logout_path() }}">Se déconnecter</a>
+            </div>
+        {% else %}
+            <form method="post" action="{{ path('app_login') }}">
+                <div class="mb-3">
+                    <label for="username" class="form-label">
+                        Adresse e-mail
+                    </label>
+
+                    <input
+                        type="email"
+                        value="{{ last_username }}"
+                        name="_username"
+                        id="username"
+                        class="form-control"
+                        placeholder="nom@exemple.fr"
+                        autocomplete="email"
+                        required
+                        autofocus
+                    >
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">
+                        Mot de passe
+                    </label>
+
+                    <input
+                        type="password"
+                        name="_password"
+                        id="password"
+                        class="form-control"
+                        placeholder="Votre mot de passe"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <input
+                    type="hidden"
+                    name="_csrf_token"
+                    value="{{ csrf_token('authenticate') }}"
+                >
+
+                <button type="submit" class="login-button">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>
+                    Se connecter
+                </button>
+            </form>
+        {% endif %}
+
+        <div class="login-footer">
+            &copy; {{ "now"|date("Y") }} RhMutuelle.
+            Tous droits réservés.
+        </div>
+
+    </div>
+</div>
+{% endblock %}

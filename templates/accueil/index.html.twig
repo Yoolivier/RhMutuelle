@@ -1,0 +1,318 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil | RhMutuelle{% endblock %}
+
+{% block body %}
+
+
+<main>
+
+    {# ========================================
+       BANNIERE PRINCIPALE
+    ======================================== #}
+
+    <section class="home-banner">
+        <div class="container-fluid p-0">
+
+            <img
+                src="{{ asset('images/banniere-rhmutuelle.png') }}"
+                alt="RhMutuelle : votre mutuelle, en toute simplicité. Ensemble pour votre santé."
+                class="img-fluid w-100 home-banner-image"
+            >
+
+        </div>
+    </section>
+
+
+    {# ========================================
+       SECTION NOS SERVICES
+    ======================================== #}
+
+    <section class="home-services py-5" id="services">
+
+        <div class="container">
+
+            <div class="home-section-heading text-center mb-5">
+
+                <span class="home-section-label">
+                    NOS SERVICES
+                </span>
+
+                <h2>Une gestion simplifiée au quotidien</h2>
+
+                <p>
+                    Retrouvez les principales fonctionnalités
+                    dédiées au suivi de votre mutuelle.
+                </p>
+
+            </div>
+
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+
+                {# CARTE 1 : ADHERENTS #}
+
+                <div class="col">
+
+                    <div class="card h-100 home-service-card">
+
+                        <div class="card-body p-4 d-flex flex-column">
+
+                            <div class="home-service-icon mb-3">
+                                <i class="bi bi-people-fill"></i>
+                            </div>
+
+                            <h3 class="card-title">
+                                Gestion des adhérents
+                            </h3>
+
+                            <p class="card-text">
+                                Centralisez les informations des adhérents
+                                et facilitez le suivi de leurs dossiers.
+                            </p>
+
+                            <a href="{{ path('app_login') }}"
+                               class="btn btn-outline-success mt-auto">
+
+                                Accéder à mon espace
+                                <i class="bi bi-arrow-right ms-2"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                {# CARTE 2 : COTISATIONS #}
+
+                <div class="col">
+
+                    <div class="card h-100 home-service-card">
+
+                        <div class="card-body p-4 d-flex flex-column">
+
+                            <div class="home-service-icon home-service-yellow mb-3">
+                                <i class="bi bi-wallet2"></i>
+                            </div>
+
+                            <h3 class="card-title">
+                                Suivi des cotisations
+                            </h3>
+
+                            <p class="card-text">
+                                Consultez les cotisations, suivez les
+                                échéances et vérifiez leur état de règlement.
+                            </p>
+
+                            <a href="{{ path('app_login') }}"
+                               class="btn btn-outline-success mt-auto">
+
+                                Accéder à mon espace
+                                <i class="bi bi-arrow-right ms-2"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                {# CARTE 3 : REMBOURSEMENTS #}
+
+                <div class="col">
+
+                    <div class="card h-100 home-service-card">
+
+                        <div class="card-body p-4 d-flex flex-column">
+
+                            <div class="home-service-icon mb-3">
+                                <i class="bi bi-file-medical"></i>
+                            </div>
+
+                            <h3 class="card-title">
+                                Suivi des remboursements
+                            </h3>
+
+                            <p class="card-text">
+                                Retrouvez les informations liées aux
+                                demandes de remboursement et à leur suivi.
+                            </p>
+
+                            <a href="{{ path('app_login') }}"
+                               class="btn btn-outline-success mt-auto">
+
+                                Accéder à mon espace
+                                <i class="bi bi-arrow-right ms-2"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    {# ========================================
+       SECTION A PROPOS
+    ======================================== #}
+
+    <section class="home-about py-5" id="apropos">
+
+        <div class="container">
+
+            <div class="row align-items-center g-5">
+
+                <div class="col-lg-6">
+
+                    <span class="home-section-label">
+                        À PROPOS DE RHMUTUELLE
+                    </span>
+
+                    <h2 class="mb-4">
+                        Une plateforme pensée pour faciliter
+                        la gestion mutualiste
+                    </h2>
+
+                    <p>
+                        RhMutuelle est une application de gestion
+                        permettant de centraliser les informations
+                        et de faciliter le suivi administratif
+                        de la mutuelle.
+                    </p>
+
+                    <p>
+                        Chaque utilisateur accède aux fonctionnalités
+                        correspondant à son profil et à ses droits.
+                    </p>
+
+                    <a href="{{ path('app_login') }}"
+                       class="btn btn-primary mt-3">
+
+                        Découvrir mon espace
+                        <i class="bi bi-arrow-right ms-2"></i>
+
+                    </a>
+
+                </div>
+
+
+                <div class="col-lg-6">
+
+                    <div class="card home-about-panel">
+
+                        <div class="card-body p-4">
+
+                            <div class="home-about-item">
+
+                                <i class="bi bi-check-circle-fill"></i>
+
+                                <div>
+                                    <h3>Organisation centralisée</h3>
+
+                                    <p>
+                                        Les informations sont regroupées
+                                        dans un même espace.
+                                    </p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="home-about-item">
+
+                                <i class="bi bi-shield-check"></i>
+
+                                <div>
+                                    <h3>Accès personnalisé</h3>
+
+                                    <p>
+                                        Les fonctionnalités dépendent
+                                        du profil et des droits de connexion.
+                                    </p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="home-about-item">
+
+                                <i class="bi bi-clipboard2-check"></i>
+
+                                <div>
+                                    <h3>Meilleur suivi</h3>
+
+                                    <p>
+                                        Les opérations administratives
+                                        sont plus faciles à suivre.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    {# ========================================
+       SECTION APPEL A LA CONNEXION
+    ======================================== #}
+
+    <section class="home-cta py-5">
+
+        <div class="container">
+
+            <div class="home-cta-content">
+
+                <div>
+
+                    <h2>
+                        Accédez à votre espace RhMutuelle
+                    </h2>
+
+                    <p>
+                        Connectez-vous pour retrouver les fonctionnalités
+                        correspondant à votre profil.
+                    </p>
+
+                </div>
+
+                <a href="{{ path('app_login') }}"
+                   class="btn home-cta-button">
+
+                    Se connecter
+                    <i class="bi bi-arrow-right ms-2"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+
+{% endblock %}

@@ -1,0 +1,62 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Activation de mon compte | RhMutuelle{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4 p-md-5">
+
+                    <div class="text-center mb-4">
+                        <i class="bi bi-shield-lock text-success fs-1"></i>
+                        <h1 class="h3 mt-3">Activez votre compte</h1>
+                        <p class="text-muted">
+                            Bonjour {{ utilisateur.prenom }} {{ utilisateur.nom }},
+                            choisissez votre mot de passe pour accéder à votre espace adhérent.
+                        </p>
+                    </div>
+
+                    {{ form_start(form) }}
+
+                        <div class="mb-3">
+                            {{ form_label(form.plainPassword.first) }}
+                            {{ form_widget(form.plainPassword.first, {
+                                attr: {
+                                    class: 'form-control',
+                                    placeholder: '12 caractères minimum'
+                                }
+                            }) }}
+                            {{ form_errors(form.plainPassword.first) }}
+                        </div>
+
+                        <div class="mb-4">
+                            {{ form_label(form.plainPassword.second) }}
+                            {{ form_widget(form.plainPassword.second, {
+                                attr: {
+                                    class: 'form-control',
+                                    placeholder: 'Confirmez votre mot de passe'
+                                }
+                            }) }}
+                            {{ form_errors(form.plainPassword.second) }}
+                        </div>
+
+                        {{ form_errors(form.plainPassword) }}
+
+                        <button type="submit" class="btn btn-success w-100">
+                            <i class="bi bi-check-circle me-2"></i>
+                            Activer mon compte
+                        </button>
+
+                    {{ form_end(form) }}
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

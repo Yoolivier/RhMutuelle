@@ -1,0 +1,230 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Fiche adhérent - {{ adherent.numeroAdherent }}{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+
+    {# En-tête #}
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+        <div>
+            <h1 class="fw-bold mb-1">
+                {{ adherent.prenom }} {{ adherent.nom }}
+            </h1>
+            <p class="text-muted mb-0">
+                Fiche adhérent n° {{ adherent.numeroAdherent }}
+            </p>
+        </div>
+
+        <div class="d-flex gap-2">
+            <a href="{{ path('app_adherent_index') }}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Retour
+            </a>
+            <a href="{{ path('app_adherent_edit', {id: adherent.id}) }}" class="btn btn-primary">
+                <i class="bi bi-pencil"></i> Modifier
+            </a>
+        </div>
+    </div>
+
+    {# Informations générales #}
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0 fw-bold">
+                <i class="bi bi-person-vcard me-2"></i>Informations personnelles
+            </h5>
+        </div>
+
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <small class="text-muted">Numéro adhérent</small>
+                    <div class="fw-semibold">{{ adherent.numeroAdherent }}</div>
+                </div>
+
+                <div class="col-md-4">
+                    <small class="text-muted">Nom</small>
+                    <div class="fw-semibold">{{ adherent.nom }}</div>
+                </div>
+
+                <div class="col-md-4">
+                    <small class="text-muted">Prénom</small>
+                    <div class="fw-semibold">{{ adherent.prenom }}</div>
+                </div>
+
+                <div class="col-md-4">
+                    <small class="text-muted">E-mail</small>
+                    <div>{{ adherent.email }}</div>
+                </div>
+
+                <div class="col-md-4">
+                    <small class="text-muted">Téléphone</small>
+                    <div>{{ adherent.telephone ?: 'Non renseigné' }}</div>
+                </div>
+
+                <div class="col-md-4">
+                    <small class="text-muted">Date de naissance</small>
+                    <div>
+                        {{ adherent.dateNaissance ? adherent.dateNaissance|date('d/m/Y') : 'Non renseignée' }}
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <small class="text-muted">Adresse</small>
+                    <div>{{ adherent.adresse }}</div>
+                </div>
+
+                <div class="col-md-4">
+                    <small class="text-muted">Code postal</small>
+                    <div>{{ adherent.codePostal }}</div>
+                </div>
+
+                <div class="col-md-4">
+                    <small class="text-muted">Ville</small>
+                    <div>{{ adherent.ville }}</div>
+                </div>
+
+                <div class="col-md-4">
+                    <small class="text-muted">Statut</small>
+                    <div>
+                        {% if adherent.statut == 'actif' %}
+                            <span class="badge bg-success">Actif</span>
+                        {% elseif adherent.statut == 'suspendu' %}
+                            <span class="badge bg-warning text-dark">Suspendu</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Inactif</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# Bénéficiaires #}
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <div>
+                <h5 class="mb-0 fw-bold">
+                    <i class="bi bi-people me-2"></i>Bénéficiaires
+                    <span class="badge bg-primary ms-2">{{ adherent.beneficiaires|length }}</span>
+                </h5>
+            </div>
+
+            <a href="{{ path('app_beneficiaire_new_for_adherent', {id : adherent.id}) }}" class="btn btn-sm btn-primary">
+                <i class="bi bi-plus-lg"></i> Ajouter un bénéficiaire
+            </a>
+        </div>
+
+        <div class="card-body">
+            {% if adherent.beneficiaires|length > 0 %}
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Nom et prénom</th>
+                                <th>Date de naissance</th>
+                                <th>Lien de parenté</th>
+                                <th>Statut</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for beneficiaire in adherent.beneficiaires %}
+                                <tr>
+                                    <td class="fw-semibold">
+                                        {{ beneficiaire.nom }} {{ beneficiaire.prenom }}
+                                    </td>
+                                    <td>
+                                        {{ beneficiaire.dateNaissance ? beneficiaire.dateNaissance|date('d/m/Y') : '—' }}
+                                    </td>
+                                    <td>{{ beneficiaire.lienParente }}</td>
+                                    <td>
+                                        {% if beneficiaire.actif %}
+                                            <span class="badge bg-success">Actif</span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">Inactif</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="text-end">
+                                        <a href="{{ path('app_beneficiaire_edit', {id: beneficiaire.id}) }}"
+                                           class="btn btn-sm btn-outline-primary">
+                                            <i class="bi bi-pencil"></i> Modifier
+                                        </a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-center text-muted py-4">
+                    <i class="bi bi-people fs-1 d-block mb-2"></i>
+                    Aucun bénéficiaire enregistré pour cet adhérent.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    {# Contrats #}
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0 fw-bold">
+                <i class="bi bi-file-earmark-text me-2"></i>Contrats
+                <span class="badge bg-primary ms-2">{{ adherent.contrats|length }}</span>
+            </h5>
+        </div>
+
+        <div class="card-body">
+            {% if adherent.contrats|length > 0 %}
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Formule</th>
+                                <th>Date de début</th>
+                                <th>Date de fin</th>
+                                <th>Cotisation</th>
+                                <th>Statut</th>
+                                <th class="text-end">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for contrat in adherent.contrats %}
+                                <tr>
+                                    <td class="fw-semibold">
+                                        {{ contrat.formule ? contrat.formule.nom : 'Non renseignée' }}
+                                    </td>
+                                    <td>{{ contrat.dateDebut ? contrat.dateDebut|date('d/m/Y') : '—' }}</td>
+                                    <td>{{ contrat.dateFin ? contrat.dateFin|date('d/m/Y') : '—' }}</td>
+                                    <td>{{ contrat.montantCotisation|number_format(2, ',', ' ') }} €</td>
+                                    <td>
+                                        {% if contrat.statut == 'actif' %}
+                                            <span class="badge bg-success">Actif</span>
+                                        {% elseif contrat.statut == 'resilie' %}
+                                            <span class="badge bg-secondary">Résilié</span>
+                                        {% else %}
+                                            <span class="badge bg-warning text-dark">{{ contrat.statut }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="text-end">
+                                        <a href="{{ path('app_contrat_show', {id: contrat.id}) }}"
+                                           class="btn btn-sm btn-outline-primary">
+                                            <i class="bi bi-eye"></i> Consulter
+                                        </a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-center text-muted py-4">
+                    <i class="bi bi-file-earmark-text fs-1 d-block mb-2"></i>
+                    Aucun contrat enregistré pour cet adhérent.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+

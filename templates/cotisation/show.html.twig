@@ -1,0 +1,253 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Détail de la cotisation - RhMutuelle{% endblock %}
+
+{% block body %}
+
+{% set montantDu = cotisation.montantDu|default('0') + 0 %}
+{% set montantPaye = cotisation.montantPaye|default('0') + 0 %}
+{% set solde = montantDu - montantPaye %}
+
+<div class="container-fluid py-4">
+
+    {# En-tête #}
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold text-success mb-1">
+                <i class="bi bi-wallet2 me-2"></i>
+                Détail de la cotisation
+            </h1>
+            <p class="text-muted mb-0">
+                Consultation des informations et de l'historique des paiements.
+            </p>
+        </div>
+
+        <a href="{{ path('app_cotisation_index') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-2"></i>
+            Retour à la liste
+        </a>
+    </div>
+
+    {# Informations de l'adhérent et du contrat #}
+    <div class="row g-3 mb-4">
+
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0 py-3">
+                    <h2 class="h5 fw-bold text-success mb-0">
+                        <i class="bi bi-person me-2"></i>
+                        Informations de l'adhérent
+                    </h2>
+                </div>
+
+                <div class="card-body">
+                    {% if cotisation.contrat and cotisation.contrat.adherent %}
+                        <p class="mb-2">
+                            <strong>Numéro :</strong>
+                            {{ cotisation.contrat.adherent.numeroAdherent }}
+                        </p>
+                        <p class="mb-2">
+                            <strong>Nom :</strong>
+                            {{ cotisation.contrat.adherent.nom }}
+                            {{ cotisation.contrat.adherent.prenom }}
+                        </p>
+                        <p class="mb-0">
+                            <strong>Email :</strong>
+                            {{ cotisation.contrat.adherent.email }}
+                        </p>
+                    {% else %}
+                        <p class="text-muted mb-0">Adhérent non renseigné.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0 py-3">
+                    <h2 class="h5 fw-bold text-success mb-0">
+                        <i class="bi bi-file-earmark-text me-2"></i>
+                        Informations du contrat
+                    </h2>
+                </div>
+
+                <div class="card-body">
+                    <p class="mb-2">
+                        <strong>Contrat :</strong>
+                        #{{ cotisation.contrat.id }}
+                    </p>
+                    <p class="mb-2">
+                        <strong>Formule :</strong>
+                        {{ cotisation.contrat.formule.nom }}
+                    </p>
+                    <p class="mb-0">
+                        <strong>Période :</strong>
+                        {{ cotisation.periode|date('m/Y') }}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    {# Résumé financier #}
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Montant dû</p>
+                    <h3 class="fw-bold mb-0">
+                        {{ montantDu|number_format(2, ',', ' ') }} €
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Montant payé</p>
+                    <h3 class="fw-bold text-success mb-0">
+                        {{ montantPaye|number_format(2, ',', ' ') }} €
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Solde restant</p>
+                    <h3 class="fw-bold {% if solde > 0 %}text-danger{% else %}text-success{% endif %} mb-0">
+                        {{ solde|number_format(2, ',', ' ') }} €
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    {# Échéance et statut #}
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+
+            <div>
+                <span class="text-muted d-block mb-1">Date d'échéance</span>
+                <strong>
+                    {{ cotisation.dateEcheance ? cotisation.dateEcheance|date('d/m/Y') : 'Non définie' }}
+                </strong>
+            </div>
+
+            <div>
+                <span class="text-muted d-block mb-1">Statut</span>
+
+                {% if cotisation.statut == 'en_attente' %}
+                    <span class="badge bg-warning text-dark">En attente</span>
+                {% elseif cotisation.statut == 'partiellement_payee' %}
+                    <span class="badge bg-info text-dark">Partiellement payée</span>
+                {% elseif cotisation.statut == 'payee' %}
+                    <span class="badge bg-success">Payée</span>
+                {% elseif cotisation.statut == 'en_retard' %}
+                    <span class="badge bg-danger">En retard</span>
+                {% elseif cotisation.statut == 'annulee' %}
+                    <span class="badge bg-secondary">Annulée</span>
+                {% else %}
+                    <span class="badge bg-secondary">{{ cotisation.statut }}</span>
+                {% endif %}
+            </div>
+
+            {% if solde > 0 and cotisation.statut != 'annulee' %}
+                <a href="{{ path('app_cotisation_paiement', {'id': cotisation.id}) }}"
+                   class="btn btn-success">
+                    <i class="bi bi-cash-coin me-2"></i>
+                    Enregistrer un paiement
+                </a>
+            {% endif %}
+
+        </div>
+    </div>
+
+    {# Historique des paiements #}
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-header bg-white border-0 py-3">
+            <h2 class="h5 fw-bold text-success mb-0">
+                <i class="bi bi-clock-history me-2"></i>
+                Historique des paiements
+            </h2>
+        </div>
+
+        <div class="card-body">
+
+            {% if cotisation.paiements is not empty %}
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>Date du paiement</th>
+                                <th>Mode de paiement</th>
+                                <th>Référence</th>
+                                <th>Commentaire</th>
+                                <th class="text-end">Montant</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for paiement in cotisation.paiements %}
+                                <tr>
+                                    <td>
+                                        {{ paiement.datePaiement ? paiement.datePaiement|date('d/m/Y H:i') : '—' }}
+                                    </td>
+
+                                    <td>
+                                        {% if paiement.modePaiement == 'especes' %}
+                                            Espèces
+                                        {% elseif paiement.modePaiement == 'carte' %}
+                                            Carte bancaire
+                                        {% elseif paiement.modePaiement == 'virement' %}
+                                            Virement bancaire
+                                        {% elseif paiement.modePaiement == 'cheque' %}
+                                            Chèque
+                                        {% elseif paiement.modePaiement == 'prelevement' %}
+                                            Prélèvement
+                                        {% else %}
+                                            {{ paiement.modePaiement }}
+                                        {% endif %}
+                                    </td>
+
+                                    <td>{{ paiement.reference ?: '—' }}</td>
+
+                                    <td>{{ paiement.commentaire ?: '—' }}</td>
+
+                                    <td class="text-end fw-semibold text-success">
+                                        {{ paiement.montant|number_format(2, ',', ' ') }} €
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+
+                    </table>
+                </div>
+
+            {% else %}
+
+                <div class="text-center py-4">
+                    <i class="bi bi-receipt text-muted" style="font-size: 2.5rem;"></i>
+                    <h3 class="h6 mt-3">Aucun paiement enregistré</h3>
+                    <p class="text-muted mb-0">
+                        Les paiements de cette cotisation apparaîtront ici.
+                    </p>
+                </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

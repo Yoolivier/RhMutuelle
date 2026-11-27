@@ -1,0 +1,121 @@
+
+<header class="home-header">
+
+    <nav class="navbar navbar-expand-lg container" data-bs-theme="light">
+
+        {# LOGO #}
+        <a class="navbar-brand home-brand" href="{{ path('app_accueil') }}">
+            <span class="home-brand-icon">
+                <i class="bi bi-heart-pulse-fill"></i>
+            </span>
+            Rh<span>Mutuelle</span>
+        </a>
+
+        {# BOUTON MENU MOBILE #}
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarRhMutuelle"
+                aria-controls="navbarRhMutuelle"
+                aria-expanded="false"
+                aria-label="Afficher le menu de navigation"
+            >
+                <span class="menu-icon" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+            </button>
+
+        {# MENU DE NAVIGATION #}
+        <div class="collapse navbar-collapse" id="navbarRhMutuelle">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+
+                <li class="nav-item">
+                    <a class="nav-link active"
+                       aria-current="page"
+                       href="{{ path('app_accueil') }}">
+                        <i class="bi bi-house-door me-1"></i>
+                        Accueil
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{{ path('app_accueil') }}#services">
+                        <i class="bi bi-grid me-1"></i>
+                        Nos services
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{{ path('app_accueil') }}#apropos">
+                        <i class="bi bi-info-circle me-1"></i>
+                        À propos
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link"
+                    href="{{ path('app_beneficiaire') }}">
+                        <i class="bi bi-people-fill me-1"></i>
+                        Bénéficiaires
+                    </a>
+                </li>
+       {% if app.user %}
+            {% if is_granted('ROLE_ADMIN') %}
+                <li class="nav-item ms-lg-3">
+                    <a href="{{ path('app_dashboard') }}"
+                       class="btn btn-outline-primary">
+                        <i class="bi bi-speedometer2 me-2"></i>
+                        Tableau de bord
+                    </a>
+                </li>
+            {% elseif is_granted('ROLE_GESTIONNAIRE') %}
+
+                <li class="nav-item ms-lg-3">
+                    <a href="{{ path('app_gestionnaire_dashboard') }}"
+                    class="btn btn-outline-primary">
+                        <i class="bi bi-speedometer2 me-2"></i>
+                       Tableau de bord
+                    </a>
+                </li>
+            {% elseif is_granted('ROLE_SECRETAIRE') %}
+                 <li class="nav-item ms-lg-3">
+                    <a href="{{ path('app_secretaire_dashboard') }}"
+                    class="btn btn-outline-primary ">
+                        <i class="bi bi-speedometer2 me-2"></i>
+                       Tableau de bord
+                    </a>
+                </li>
+            {% endif %}
+                <li class="nav-item ms-lg-3">
+                    <a href="{{ path('app_logout') }}"
+                    class="btn btn-danger">
+                        <i class="bi bi-box-arrow-right me-2"></i>
+                       Déconnexion
+                    </a>
+                </li>
+            {% else %}
+                <li class="nav-item ms-lg-3">
+                    <a href="{{ path('app_login') }}"
+                    class="btn btn-primary home-login-link ">
+                        <i class="bi bi-person-circle me-2"></i>
+                        Se connecter
+                    </a>
+                </li>
+            {% endif %}
+
+
+
+
+
+            </ul>
+
+        </div>
+
+    </nav>
+
+</header>

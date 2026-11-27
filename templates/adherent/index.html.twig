@@ -1,0 +1,187 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des adhérents{% endblock %}
+
+{% block body %}
+<div class="container-fluid py-4">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-primary mb-1">
+                <i class="bi bi-people-fill me-2"></i>
+                Gestion des adhérents
+            </h2>
+            <p class="text-muted mb-0">
+                Consultez et gérez les adhérents de votre mutuelle.
+            </p>
+        </div>
+
+        <a href="{{ path('app_adherent_new') }}" class="btn btn-primary shadow-sm mt-3 mt-md-0">
+            <i class="bi bi-person-plus-fill me-2"></i>
+            Nouvel adhérent
+        </a>
+    </div>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+
+    {% for message in app.flashes('danger') %}
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+
+    {% for message in app.flashes('warning') %}
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body d-flex align-items-center">
+                    <div class="rounded-circle bg-primary bg-opacity-10 p-3 me-3">
+                        <i class="bi bi-people-fill text-white fs-3"></i>
+                    </div>
+                    <div>
+                        <p class="text-muted mb-1">Total des adhérents</p>
+                        <h3 class="fw-bold mb-0">{{ adherents|length }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white border-0 py-3">
+            <h5 class="fw-bold mb-0">
+                <i class="bi bi-list-ul me-2 text-primary"></i>
+                Liste des adhérents
+            </h5>
+        </div>
+
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-3">N° adhérent</th>
+                            <th>Nom et prénom</th>
+                            <th>E-mail</th>
+                            <th>Téléphone</th>
+                            <th>Ville</th>
+                            <th>Statut</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    {% for adherent in adherents %}
+                        <tr>
+                            <td class="ps-3">
+                                <span class="badge bg-primary bg-opacity-10 text-white px-3 py-2">
+                                    {{ adherent.numeroAdherent }}
+                                </span>
+                            </td>
+
+                            <td class="fw-semibold">
+                                {{ adherent.nom }} {{ adherent.prenom }}
+                            </td>
+
+                            <td>
+                                <a href="mailto:{{ adherent.email }}" class="text-decoration-none">
+                                    {{ adherent.email }}
+                                </a>
+                            </td>
+
+                            <td>{{ adherent.telephone ?: 'Non renseigné' }}</td>
+                            <td>{{ adherent.ville }}</td>
+
+                            <td>
+                                {% if adherent.statut == 'actif' %}
+                                    <span class="badge bg-success">Actif</span>
+                                {% elseif adherent.statut == 'suspendu' %}
+                                    <span class="badge bg-warning text-dark">Suspendu</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Inactif</span>
+                                {% endif %}
+                            </td>
+
+                            <td class="text-center">
+                                <div class="d-inline-flex gap-2">
+
+                                    <a href="{{ path('app_adherent_show', {'id': adherent.id}) }}"
+                                       class="btn btn-sm btn-outline-primary"
+                                       title="Consulter">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+
+                                    <a href="{{ path('app_adherent_edit', {'id': adherent.id}) }}"
+                                       class="btn btn-sm btn-outline-warning"
+                                       title="Modifier">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+
+                                    {% if adherent.statut != 'inactif' %}
+                                        <form method="post"
+                                              action="{{ path('app_adherent_desactiver', {'id': adherent.id}) }}"
+                                              onsubmit="return confirm('Voulez-vous vraiment désactiver cet adhérent ?');">
+
+                                            <input type="hidden"
+                                                   name="_token"
+                                                   value="{{ csrf_token('desactiver_adherent_' ~ adherent.id) }}">
+
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-outline-danger"
+                                                    title="Désactiver">
+                                                <i class="bi bi-person-x"></i>
+                                            </button>
+                                        </form>
+                                    {% else %}
+                                        <span class="badge bg-secondary align-self-center">
+                                            Désactivé
+                                        </span>
+                                    {% endif %}
+
+                                </div>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="7" class="text-center py-5">
+                                <i class="bi bi-people text-muted fs-1 d-block mb-3"></i>
+                                <h6 class="text-muted">Aucun adhérent enregistré</h6>
+                                <a href="{{ path('app_adherent_new') }}" class="btn btn-primary btn-sm mt-2">
+                                    <i class="bi bi-person-plus me-1"></i>
+                                    Ajouter un adhérent
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card-footer bg-white text-muted small">
+            {{ adherents|length }} adhérent(s) enregistré(s)
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a href="{{ path('app_dashboard') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-2"></i>
+            Retour au tableau de bord
+        </a>
+    </div>
+
+</div>
+{% endblock %}
+
